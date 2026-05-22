@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Khám phá vẻ đẹp Nam Định - Xứ sở của phở, đền chùa cổ kính và nền văn hóa đậm đà bản sắc dân tộc Việt Nam. Tìm hiểu đặc sản và địa điểm du lịch nổi tiếng.">
+  <meta name="keywords" content="Nam Định, du lịch Nam Định, đặc sản Nam Định, phở Nam Định, đền Trần, phủ Dầy, Việt Nam du lịch">
+  <meta name="author" content="Nam Định Tourism">
+  <title>Nam Định - Khám Phá Vùng Đất Thiên Trường Huyền Thoại</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader-dragon"></div>
+    <span class="loader-text">Đang tải Nam Định...</span>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-icon">🏮</span>
+      <span>Nam Định</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="active">Trang Chủ</a></li>
+      <li><a href="#specialties">Đặc Sản</a></li>
+      <li><a href="#attractions">Thăm Quan</a></li>
+      <li><a href="#map">Bản Đồ</a></li>
+      <li><a href="#gallery">Thư Viện</a></li>
+      <li><a href="#culture">Văn Hóa</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="images/hero.png" alt="Thành phố Nam Định" id="heroBgImg">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    
+    <div class="hero-content" id="heroContent">
+      <span class="hero-badge">🌸 Khám Phá Vùng Đất Thiên Trường</span>
+      <h1 class="hero-title">
+        Xin Chào<br>
+        <span class="highlight">Nam Định</span>
+      </h1>
+      <p class="hero-subtitle">
+        Vùng đất địa linh nhân kiệt, nơi lưu giữ tinh hoa ẩm thực với tô phở huyền thoại, 
+        những ngôi đền thiêng liêng và nền văn hóa ngàn năm lịch sử.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#specialties" class="btn btn-primary">
+          Khám Phá Đặc Sản
+          <span class="btn-icon">→</span>
+        </a>
+        <a href="#attractions" class="btn btn-outline">
+          Địa Điểm Nổi Tiếng
+          <span class="btn-icon">✦</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-mouse"></div>
+      <span class="scroll-text">Cuộn xuống</span>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item reveal stagger-1">
+        <span class="stat-icon">🍜</span>
+        <div class="stat-number" data-target="50">0</div>
+        <div class="stat-label">Đặc Sản Nổi Tiếng</div>
+      </div>
+      <div class="stat-item reveal stagger-2">
+        <span class="stat-icon">🏛️</span>
+        <div class="stat-number" data-target="200">0</div>
+        <div class="stat-label">Di Tích Lịch Sử</div>
+      </div>
+      <div class="stat-item reveal stagger-3">
+        <span class="stat-icon">🎭</span>
+        <div class="stat-number" data-target="800">0</div>
+        <div class="stat-label">Năm Lịch Sử</div>
+      </div>
+      <div class="stat-item reveal stagger-4">
+        <span class="stat-icon">🌿</span>
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">Huyện Thị</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialties Section -->
+  <section class="section" id="specialties">
+    <div class="section-header reveal">
+      <span class="section-badge">Tinh Hoa Ẩm Thực</span>
+      <h2 class="section-title">Đặc Sản <span class="accent">Nam Định</span></h2>
+      <p class="section-desc">
+        Nơi hội tụ những hương vị đặc trưng của vùng đồng bằng Bắc Bộ, 
+        mỗi món ăn đều mang đậm bản sắc văn hóa ngàn năm.
+      </p>
+    </div>
+
+    <div class="flip-cards-grid">
+      <!-- Phở Nam Định -->
+      <div class="flip-card reveal stagger-1">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/pho.png" alt="Phở Nam Định" loading="lazy">
+            <div class="flip-card-front-content">
+              <h3>Phở Nam Định</h3>
+              <p>Tinh hoa ẩm thực đất Thành Nam</p>
+            </div>
+            <span class="flip-hint">🔄 Di chuột để xem thêm</span>
+          </div>
+          <div class="flip-card-back">
+            <span class="back-decoration">🍜</span>
+            <h3>Phở Nam Định</h3>
+            <p>
+              Phở Nam Định nổi tiếng với nước dùng trong vắt, 
+              vị ngọt thanh từ xương bò ninh kỹ, sợi phở mềm mịn dai 
+              và thịt bò tươi mềm thơm. Đây là niềm tự hào ẩm thực 
+              hàng đầu của người dân Thành Nam.
+            </p>
+            <div class="specialty-details">
+              <div class="detail-item">
+                <span class="icon">📍</span>
+                <span>Phố Hàng Thao, TP. Nam Định</span>
+              </div>
+              <div class="detail-item">
+                <span class="icon">💰</span>
+                <span>40.000 - 70.000 VNĐ</span>
+              </div>
+              <div class="detail-item">
+                <span class="icon">⭐</span>
+                <span>Đặc sản số 1 Nam Định</span>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.4370,106.1630&destination_place_id=Pho+Hang+Thao+Nam+Dinh" target="_blank" rel="noopener" class="btn-map-direction">
+              🗺️ Chỉ đường Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bánh Cuốn -->
+      <div class="flip-card reveal stagger-2">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/banh-cuon.png" alt="Bánh Cuốn" loading="lazy">
+            <div class="flip-card-front-content">
+              <h3>Bánh Cuốn Làng Kênh</h3>
+              <p>Mỏng tang, mịn màng, đậm đà</p>
+            </div>
+            <span class="flip-hint">🔄 Di chuột để xem thêm</span>
+          </div>
+          <div class="flip-card-back">
+            <span class="back-decoration">🥟</span>
+            <h3>Bánh Cuốn Làng Kênh</h3>
+            <p>
+              Bánh cuốn làng Kênh nổi tiếng với lớp vỏ mỏng tang trong suốt, 
+              nhân thịt lợn xay mịn kết hợp mộc nhĩ thơm ngon. 
+              Chấm cùng nước mắm chua ngọt pha chế đặc biệt, 
+              thêm chả quế thơm lừng.
+            </p>
+            <div class="specialty-details">
+              <div class="detail-item">
+                <span class="icon">📍</span>
+                <span>Làng Kênh, Nam Trực</span>
+              </div>
+              <div class="detail-item">
+                <span class="icon">💰</span>
+                <span>25.000 - 45.000 VNĐ</span>
+              </div>
+              <div class="detail-item">
+                <span class="icon">⭐</span>
+                <span>Truyền thống hàng trăm năm</span>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.3700,106.1900&destination_place_id=Lang+Kenh+Nam+Truc" target="_blank" rel="noopener" class="btn-map-direction">
+              🗺️ Chỉ đường Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bánh Gai -->
+      <div class="flip-card reveal stagger-3">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/banh-gai.png" alt="Bánh Gai" loading="lazy">
+            <div class="flip-card-front-content">
+              <h3>Bánh Gai Bà Thi</h3>
+              <p>Dẻo thơm hương vị truyền thống</p>
+            </div>
+            <span class="flip-hint">🔄 Di chuột để xem thêm</span>
+          </div>
+          <div class="flip-card-back">
+            <span class="back-decoration">🍡</span>
+            <h3>Bánh Gai Bà Thi</h3>
+            <p>
+              Bánh gai bà Thi là thương hiệu nổi tiếng nhất Nam Định. 
+              Vỏ bánh đen bóng từ lá gai, nhân đậu xanh, dừa, mỡ lợn 
+              tạo nên hương vị dẻo thơm, ngọt bùi khó quên. 
+              Đây là quà tặng đặc trưng của xứ Thành Nam.
+            </p>
+            <div class="specialty-details">
+              <div class="detail-item">
+                <span class="icon">📍</span>
+                <span>Phố Hàng Tiện, TP. Nam Định</span>
+              </div>
+              <div class="detail-item">
+                <span class="icon">💰</span>
+                <span>8.000 - 15.000 VNĐ/cái</span>
+              </div>
+              <div class="detail-item">
+                <span class="icon">⭐</span>
+                <span>Quà biếu nổi tiếng</span>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.4360,106.1600&destination_place_id=Banh+Gai+Ba+Thi+Nam+Dinh" target="_blank" rel="noopener" class="btn-map-direction">
+              🗺️ Chỉ đường Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kẹo Sìu Châu -->
+      <div class="flip-card reveal stagger-4">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="images/keo-siu-chau.png" alt="Kẹo Sìu Châu" loading="lazy">
+            <div class="flip-card-front-content">
+              <h3>Kẹo Sìu Châu</h3>
+              <p>Ngọt ngào hương vị cổ truyền</p>
+            </div>
+            <span class="flip-hint">🔄 Di chuột để xem thêm</span>
+          </div>
+          <div class="flip-card-back">
+            <span class="back-decoration">🍬</span>
+            <h3>Kẹo Sìu Châu</h3>
+            <p>
+              Kẹo Sìu Châu là đặc sản truyền thống hàng trăm năm 
+              của Nam Định. Được làm từ lạc rang, đường mía và mạch nha, 
+              tạo nên vị ngọt thanh giòn tan. 
+              Hương vị quê hương trong từng miếng kẹo nhỏ.
+            </p>
+            <div class="specialty-details">
+              <div class="detail-item">
+                <span class="icon">📍</span>
+                <span>Phố Sìu Châu, TP. Nam Định</span>
+              </div>
+              <div class="detail-item">
+                <span class="icon">💰</span>
+                <span>50.000 - 100.000 VNĐ/hộp</span>
+              </div>
+              <div class="detail-item">
+                <span class="icon">⭐</span>
+                <span>Di sản ẩm thực Việt Nam</span>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.4350,106.1590&destination_place_id=Keo+Siu+Chau+Nam+Dinh" target="_blank" rel="noopener" class="btn-map-direction">
+              🗺️ Chỉ đường Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Attractions Section -->
+  <section class="section" id="attractions">
+    <div class="section-header reveal">
+      <span class="section-badge">Điểm Đến Hấp Dẫn</span>
+      <h2 class="section-title">Địa Điểm <span class="accent">Thăm Quan</span></h2>
+      <p class="section-desc">
+        Hành trình khám phá những di tích lịch sử, danh lam thắng cảnh 
+        tuyệt đẹp trên vùng đất Thiên Trường cổ kính.
+      </p>
+    </div>
+
+    <div class="attractions-grid">
+      <!-- Đền Trần -->
+      <div class="attraction-card reveal stagger-1" id="card-den-tran">
+        <img src="images/den-tran.png" alt="Đền Trần Nam Định" loading="lazy">
+        <div class="attraction-overlay"></div>
+        <div class="attraction-content">
+          <span class="attraction-tag">Di Tích Quốc Gia</span>
+          <h3 class="attraction-title">Đền Trần</h3>
+          <p class="attraction-subtitle">
+            Quần thể di tích thờ các vua Trần - triều đại huy hoàng trong lịch sử Việt Nam. 
+            Lễ hội Khai ấn Đền Trần diễn ra vào tháng Giêng hàng năm thu hút hàng triệu du khách.
+          </p>
+          <div class="attraction-footer">
+            <span class="attraction-location">📍 Phường Lộc Vượng, TP. Nam Định</span>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.4388,106.1773&destination_place_id=Den+Tran+Nam+Dinh" target="_blank" rel="noopener" class="attraction-link attraction-map-btn" onclick="event.stopPropagation()">🗺️ Chỉ đường →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phủ Dầy -->
+      <div class="attraction-card reveal stagger-2" id="card-phu-day">
+        <img src="images/phu-day.png" alt="Phủ Dầy Nam Định" loading="lazy">
+        <div class="attraction-overlay"></div>
+        <div class="attraction-content">
+          <span class="attraction-tag">Tín Ngưỡng UNESCO</span>
+          <h3 class="attraction-title">Phủ Dầy</h3>
+          <p class="attraction-subtitle">
+            Quần thể di tích thờ Thánh Mẫu Liễu Hạnh, trung tâm tín ngưỡng thờ Mẫu 
+            được UNESCO công nhận là Di sản Văn hóa Phi vật thể. Nổi tiếng với lễ hội Phủ Dầy mỗi dịp tháng 3 âm lịch.
+          </p>
+          <div class="attraction-footer">
+            <span class="attraction-location">📍 Huyện Vụ Bản, Nam Định</span>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.3583,106.0789&destination_place_id=Phu+Day+Vu+Ban+Nam+Dinh" target="_blank" rel="noopener" class="attraction-link attraction-map-btn" onclick="event.stopPropagation()">🗺️ Chỉ đường →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vườn Quốc Gia Xuân Thủy -->
+      <div class="attraction-card reveal stagger-3" id="card-xuan-thuy">
+        <img src="images/xuan-thuy.png" alt="Vườn Quốc Gia Xuân Thủy" loading="lazy">
+        <div class="attraction-overlay"></div>
+        <div class="attraction-content">
+          <span class="attraction-tag">Khu Ramsar</span>
+          <h3 class="attraction-title">Vườn Quốc Gia Xuân Thủy</h3>
+          <p class="attraction-subtitle">
+            Khu Ramsar đầu tiên của Đông Nam Á, nơi bảo tồn hệ sinh thái rừng ngập mặn 
+            phong phú với hàng trăm loài chim di cư quý hiếm, là thiên đường cho du lịch sinh thái.
+          </p>
+          <div class="attraction-footer">
+            <span class="attraction-location">📍 Huyện Giao Thủy, Nam Định</span>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.2500,106.5500&destination_place_id=Vuon+Quoc+Gia+Xuan+Thuy" target="_blank" rel="noopener" class="attraction-link attraction-map-btn" onclick="event.stopPropagation()">🗺️ Chỉ đường →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cầu Ngói Chùa Lương -->
+      <div class="attraction-card reveal stagger-4" id="card-cau-ngoi">
+        <img src="images/cau-ngoi.png" alt="Cầu Ngói Chùa Lương" loading="lazy">
+        <div class="attraction-overlay"></div>
+        <div class="attraction-content">
+          <span class="attraction-tag">Kiến Trúc Cổ</span>
+          <h3 class="attraction-title">Cầu Ngói Chùa Lương</h3>
+          <p class="attraction-subtitle">
+            Cây cầu ngói cổ 500 năm tuổi, kiệt tác kiến trúc độc đáo với mái ngói cong vút, 
+            được xây dựng từ thời nhà Lê. Một trong những cầu ngói đẹp nhất Việt Nam.
+          </p>
+          <div class="attraction-footer">
+            <span class="attraction-location">📍 Huyện Hải Hậu, Nam Định</span>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.1828,106.2978&destination_place_id=Cau+Ngoi+Chua+Luong+Hai+Hau" target="_blank" rel="noopener" class="attraction-link attraction-map-btn" onclick="event.stopPropagation()">🗺️ Chỉ đường →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tháp Phổ Minh -->
+      <div class="attraction-card reveal stagger-5" id="card-thap-pho-minh">
+        <img src="images/thap-pho-minh.png" alt="Tháp Phổ Minh" loading="lazy">
+        <div class="attraction-overlay"></div>
+        <div class="attraction-content">
+          <span class="attraction-tag">Bảo Vật Quốc Gia</span>
+          <h3 class="attraction-title">Tháp Phổ Minh</h3>
+          <p class="attraction-subtitle">
+            Tháp cổ 14 tầng xây dựng từ thế kỷ 13 dưới triều Trần, cao 21m, 
+            là một trong những bảo vật kiến trúc quý giá nhất của Phật giáo Việt Nam, 
+            biểu tượng tâm linh của vùng đất Thiên Trường.
+          </p>
+          <div class="attraction-footer">
+            <span class="attraction-location">📍 Phường Lộc Vượng, TP. Nam Định</span>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.4480,106.1730&destination_place_id=Thap+Pho+Minh+Nam+Dinh" target="_blank" rel="noopener" class="attraction-link attraction-map-btn" onclick="event.stopPropagation()">🗺️ Chỉ đường →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nhà Thờ Lớn Nam Định -->
+      <div class="attraction-card reveal stagger-6" id="card-nha-tho">
+        <img src="images/hero.png" alt="Nhà Thờ Lớn Nam Định" loading="lazy">
+        <div class="attraction-overlay"></div>
+        <div class="attraction-content">
+          <span class="attraction-tag">Kiến Trúc Gothic</span>
+          <h3 class="attraction-title">Nhà Thờ Lớn Nam Định</h3>
+          <p class="attraction-subtitle">
+            Nhà thờ Công giáo lớn nhất Nam Định với kiến trúc Gothic tráng lệ, 
+            xây dựng từ thời Pháp thuộc. Tòa thánh đường uy nghiêm là điểm nhấn 
+            kiến trúc độc đáo giữa lòng thành phố.
+          </p>
+          <div class="attraction-footer">
+            <span class="attraction-location">📍 Trung tâm TP. Nam Định</span>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=20.4340,106.1680&destination_place_id=Nha+Tho+Lon+Nam+Dinh" target="_blank" rel="noopener" class="attraction-link attraction-map-btn" onclick="event.stopPropagation()">🗺️ Chỉ đường →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section" id="gallery">
+    <div class="section-header reveal">
+      <span class="section-badge">Khoảnh Khắc Đẹp</span>
+      <h2 class="section-title">Thư Viện <span class="accent">Hình Ảnh</span></h2>
+      <p class="section-desc">
+        Những khoảnh khắc tuyệt đẹp được ghi lại trên khắp vùng đất Nam Định.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal-scale stagger-1" onclick="openLightbox(this)">
+        <img src="images/den-tran.png" alt="Đền Trần" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span>Đền Trần - Di Tích Lịch Sử</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal-scale stagger-2" onclick="openLightbox(this)">
+        <img src="images/pho.png" alt="Phở Nam Định" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span>Phở Nam Định - Hương Vị Quê Hương</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal-scale stagger-3" onclick="openLightbox(this)">
+        <img src="images/cau-ngoi.png" alt="Cầu Ngói Chùa Lương" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span>Cầu Ngói 500 Năm Tuổi</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal-scale stagger-4" onclick="openLightbox(this)">
+        <img src="images/xuan-thuy.png" alt="Vườn Quốc Gia Xuân Thủy" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span>Khu Ramsar Xuân Thủy</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal-scale stagger-5" onclick="openLightbox(this)">
+        <img src="images/phu-day.png" alt="Phủ Dầy" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span>Phủ Dầy - Tín Ngưỡng Thờ Mẫu</span>
+        </div>
+      </div>
+      <div class="gallery-item reveal-scale stagger-6" onclick="openLightbox(this)">
+        <img src="images/banh-gai.png" alt="Bánh Gai" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span>Bánh Gai - Đặc Sản Thành Nam</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Map Section -->
+  <section class="section" id="map">
+    <div class="section-header reveal">
+      <span class="section-badge">Khám Phá Trên Bản Đồ</span>
+      <h2 class="section-title">Bản Đồ <span class="accent">Nam Định</span></h2>
+      <p class="section-desc">
+        Tất cả đặc sản và địa điểm thăm quan nổi tiếng trên một bản đồ tương tác.
+        Click vào mỗi điểm để xem chi tiết và chỉ đường.
+      </p>
+    </div>
+
+    <div class="map-container reveal">
+      <div class="map-controls">
+        <button class="map-filter-btn active" data-filter="all" id="filter-all">🏠 Tất cả</button>
+        <button class="map-filter-btn" data-filter="food" id="filter-food">🍜 Đặc sản</button>
+        <button class="map-filter-btn" data-filter="attraction" id="filter-attraction">🏛️ Thăm quan</button>
+      </div>
+      <div id="leafletMap" class="leaflet-map"></div>
+      <div class="map-legend">
+        <div class="legend-item">
+          <span class="legend-dot legend-dot-food"></span>
+          <span>Quán ăn / Đặc sản</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot legend-dot-attraction"></span>
+          <span>Địa điểm thăm quan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Culture Section -->
+  <section class="section" id="culture">
+    <div class="section-header reveal">
+      <span class="section-badge">Di Sản Ngàn Năm</span>
+      <h2 class="section-title">Văn Hóa <span class="accent">Thành Nam</span></h2>
+      <p class="section-desc">
+        Nam Định - vùng đất giàu truyền thống văn hóa, lịch sử và tâm linh.
+      </p>
+    </div>
+
+    <div class="culture-content">
+      <div class="culture-text reveal-left">
+        <h3>Vùng Đất <span class="accent">Địa Linh Nhân Kiệt</span></h3>
+        <p>
+          Nam Định là kinh đô thứ hai của nhà Trần - triều đại phong kiến 
+          huy hoàng bậc nhất lịch sử Việt Nam, ba lần đánh thắng quân Nguyên Mông. 
+          Nơi đây sản sinh ra nhiều danh nhân, anh hùng dân tộc và gìn giữ 
+          kho tàng văn hóa phi vật thể đồ sộ.
+        </p>
+        <p>
+          Với hơn 200 di tích lịch sử được xếp hạng, hàng chục lễ hội truyền thống 
+          đặc sắc và hệ thống ẩm thực đa dạng, Nam Định là điểm đến không thể bỏ qua 
+          cho những ai yêu thích khám phá văn hóa Việt Nam.
+        </p>
+        <div class="culture-features">
+          <div class="culture-feature">
+            <span class="feature-icon">🏛️</span>
+            <span class="feature-text">Di tích lịch sử</span>
+          </div>
+          <div class="culture-feature">
+            <span class="feature-icon">🎭</span>
+            <span class="feature-text">Nghệ thuật Chèo</span>
+          </div>
+          <div class="culture-feature">
+            <span class="feature-icon">🎋</span>
+            <span class="feature-text">Làng nghề truyền thống</span>
+          </div>
+          <div class="culture-feature">
+            <span class="feature-icon">🏮</span>
+            <span class="feature-text">Lễ hội đặc sắc</span>
+          </div>
+          <div class="culture-feature">
+            <span class="feature-icon">📿</span>
+            <span class="feature-text">Tín ngưỡng thờ Mẫu</span>
+          </div>
+          <div class="culture-feature">
+            <span class="feature-icon">🎨</span>
+            <span class="feature-text">Nghệ thuật dân gian</span>
+          </div>
+        </div>
+      </div>
+      <div class="culture-image-stack reveal-right">
+        <div class="culture-img">
+          <img src="images/phu-day.png" alt="Phủ Dầy" loading="lazy">
+        </div>
+        <div class="culture-img">
+          <img src="images/thap-pho-minh.png" alt="Tháp Phổ Minh" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span>🏮</span>
+          <span>Nam Định Tourism</span>
+        </div>
+        <p>
+          Khám phá vẻ đẹp vùng đất Thiên Trường - nơi hội tụ tinh hoa ẩm thực, 
+          di sản văn hóa và cảnh quan thiên nhiên tuyệt đẹp của miền Bắc Việt Nam.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Facebook">📘</a>
+          <a href="#" class="social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="social-link" aria-label="Youtube">🎬</a>
+          <a href="#" class="social-link" aria-label="Tiktok">🎵</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Khám Phá</h4>
+        <ul>
+          <li><a href="#specialties">→ Đặc sản ẩm thực</a></li>
+          <li><a href="#attractions">→ Địa điểm thăm quan</a></li>
+          <li><a href="#map">→ Bản đồ tương tác</a></li>
+          <li><a href="#gallery">→ Thư viện hình ảnh</a></li>
+          <li><a href="#culture">→ Văn hóa lịch sử</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Đặc Sản</h4>
+        <ul>
+          <li><a href="#specialties">→ Phở Nam Định</a></li>
+          <li><a href="#specialties">→ Bánh cuốn làng Kênh</a></li>
+          <li><a href="#specialties">→ Bánh gai bà Thi</a></li>
+          <li><a href="#specialties">→ Kẹo Sìu Châu</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Thăm Quan</h4>
+        <ul>
+          <li><a href="#attractions">→ Đền Trần</a></li>
+          <li><a href="#attractions">→ Phủ Dầy</a></li>
+          <li><a href="#attractions">→ Vườn QG Xuân Thủy</a></li>
+          <li><a href="#attractions">→ Cầu Ngói Chùa Lương</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Nam Định Tourism. Tất cả quyền được bảo lưu.</p>
+      <p>Thiết kế với ❤️ cho vùng đất Thành Nam</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Đóng">✕</button>
+    <img src="" alt="Lightbox Image" id="lightboxImg">
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Lên đầu trang">↑</button>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
